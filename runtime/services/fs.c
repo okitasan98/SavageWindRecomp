@@ -105,10 +105,10 @@ RT_ON_RESET(fs_reset) {
 
 // The RomFS overlay folder (SAVAGEWIND_ROMFS_OVERLAY), or NULL
 static const char *overlay_dir(void) {
-    const char *e = getenv("SAVAGEWIND_ROMFS_OVERLAY");
-    static __thread char path[2048];
-    return e && *e && rt_data_path(e, path, sizeof path) ? path : NULL;
+    static char path[2048];
+    return rt_data_path("romfs-mods", path, sizeof path) ? path : NULL;
 }
+
 
 // Host path of the overlay's replacement for RomFS file `path` (relative, e.g. "Actor/ActorInfo.product.sbyml"); an
 // add-on content's files are in the folder's aoc/0010/
